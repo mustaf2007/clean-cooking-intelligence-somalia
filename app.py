@@ -16,11 +16,48 @@ EVIDENCE = {
     "trips_week": 2.45, "hours_trip_min": 4, "hours_trip_max": 6, "weeks_year": 52,
 }
 
-st.title("Clean Cooking Intelligence – Somalia")
-st.caption("Policy and research dashboard | Report by Wilfred Boerrigter, Co-founder, Dalka Capital")
+THEMES = {
+    "Institutional | Policy briefing": {"bg":"#F4F7FA","surface":"#FFFFFF","text":"#172B45","muted":"#60738A","primary":"#173B63","secondary":"#168A8A","accent":"#D69B42","border":"#DCE5ED","plot":"plotly_white","grid":"#E7EDF2","sidebar":"#102B49"},
+    "Research | Evidence first": {"bg":"#F7F8FA","surface":"#FFFFFF","text":"#202B38","muted":"#687786","primary":"#245B8F","secondary":"#238A83","accent":"#C58A3A","border":"#E1E6EB","plot":"plotly_white","grid":"#E9EDF1","sidebar":"#183A5A"},
+    "Energy transition | Sustainability": {"bg":"#F2F7F4","surface":"#FFFFFF","text":"#18352F","muted":"#60766E","primary":"#155B50","secondary":"#299B83","accent":"#D39A43","border":"#D8E7DF","plot":"plotly_white","grid":"#E3EEE8","sidebar":"#123F39"},
+    "Midnight | Presentation": {"bg":"#101923","surface":"#172432","text":"#EAF0F5","muted":"#A6B5C3","primary":"#78A9D8","secondary":"#50C4B2","accent":"#E5B45D","border":"#2C3D4D","plot":"plotly_dark","grid":"#2A3B4B","sidebar":"#0B141D"},
+}
+THEME_NAME = "Institutional | Policy briefing"
+THEME = THEMES[THEME_NAME]
+
+def style_chart(fig):
+    fig.update_layout(template=THEME["plot"], paper_bgcolor=THEME["surface"], plot_bgcolor=THEME["surface"],
+        font=dict(family="Inter, Segoe UI, sans-serif", color=THEME["text"], size=13),
+        margin=dict(l=18, r=18, t=30, b=18), xaxis_gridcolor=THEME["grid"], yaxis_gridcolor=THEME["grid"],
+        legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=THEME["text"])))
+    return fig
+
+st.markdown(f"""<style>
+.stApp { background: {THEME["bg"]}; color: {THEME["text"]}; }
+[data-testid="stSidebar"] { background: {THEME["sidebar"]}; }
+[data-testid="stSidebar"] * { color: #F4F7FA !important; }
+.block-container { max-width: 1440px; padding-top: 2.1rem; padding-bottom: 3rem; }
+[data-testid="stMetric"] { background: {THEME["surface"]}; border: 1px solid {THEME["border"]}; border-radius: 13px; padding: 17px 18px; box-shadow: 0 2px 10px rgba(20,40,60,.035); }
+[data-testid="stMetricLabel"] { color: {THEME["muted"]}; font-size: .82rem; }
+[data-testid="stMetricValue"] { color: {THEME["primary"]}; font-weight: 700; }
+hr { border-color: {THEME["border"]}; }
+.hero { background: linear-gradient(115deg, {THEME["sidebar"]}, {THEME["primary"]}); border-radius: 18px; padding: 28px 32px; margin: 0 0 22px 0; color: #FFFFFF; }
+.hero .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; opacity: .78; font-weight: 700; }
+.hero h1 { color: #FFFFFF; font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.12; margin: 9px 0 10px 0; }
+.hero p { color: #E2EAF1; max-width: 900px; margin: 0; font-size: 1rem; }
+.section-kicker { color: {THEME["secondary"]}; font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+[data-testid="stDataFrame"] { border: 1px solid {THEME["border"]}; border-radius: 12px; overflow: hidden; }
+</style>
+<div class="hero"><div class="eyebrow">Somalia · Clean cooking · Policy intelligence</div><h1>Clean Cooking Intelligence</h1><p>Evidence, household time burdens and the potential role of electric cooking — presented for research, policy dialogue and investment discussion.</p></div>""", unsafe_allow_html=True)
+st.caption("Evidence synthesis based on Wilfred Boerrigter, *Clean Cooking · Somalia* | Independent research presentation")
 st.info("This dashboard restructures the figures and evidence in Wilfred Boerrigter’s *Clean Cooking · Somalia* report. It is not an independent survey or impact evaluation. The report cautions that these are order-of-magnitude estimates and that much supporting evidence comes from camps rather than Somali villages.")
 
 with st.sidebar:
+    st.markdown("### CLEAN COOKING INTELLIGENCE")
+    st.caption("SOMALIA · POLICY & EVIDENCE")
+    THEME_NAME = st.selectbox("Appearance", list(THEMES.keys()), index=0)
+    THEME = THEMES[THEME_NAME]
+    st.divider()
     st.header("Explore the evidence")
     page = st.radio("Dashboard section", ["Executive overview", "Household energy profile", "Time and economic burden", "Clean cooking transition", "Gender and protection", "Scenario explorer", "Methodology and sources"])
     st.divider()
@@ -37,10 +74,10 @@ if page == "Executive overview":
     st.divider()
     st.subheader("Firewood as the main cooking fuel")
     df = pd.DataFrame({"Household group":["Rural", "Nomadic"], "Mainly firewood (%)":[55.8,94.3]})
-    fig = px.bar(df, x="Household group", y="Mainly firewood (%)", text="Mainly firewood (%)", range_y=[0,105], color="Household group", color_discrete_sequence=["#D97706","#92400E"])
+    fig = px.bar(df, x="Household group", y="Mainly firewood (%)", text="Mainly firewood (%)", range_y=[0,105], color="Household group", color_discrete_sequence=[THEME["secondary"],THEME["primary"]])
     fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
     fig.update_layout(showlegend=False, height=380)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
     st.caption("2022 Somalia Integrated Household Budget Survey figures as cited in the PDF. Urban values are not provided in this report excerpt.")
     a,b,c = st.columns(3)
     a.markdown("**Time burden**\n\n500–760 hours per year spent collecting firewood.")
@@ -65,7 +102,7 @@ elif page == "Time and economic burden":
     a.metric("Annual hours", "500–760")
     b.metric("Weekly hours", "10–15")
     c.metric("Trips per week (assumption)", "2.45")
-    fig = go.Figure(go.Bar(x=["Low estimate","High estimate"], y=[500,760], marker_color=["#D97706","#92400E"], text=["500 hrs","760 hrs"], textposition="outside"))
+    fig = go.Figure(go.Bar(x=["Low estimate","High estimate"], y=[500,760], marker_color=[THEME["secondary"],THEME["primary"]], text=["500 hrs","760 hrs"], textposition="outside"))
     fig.update_layout(yaxis_title="Hours per household per year", yaxis=dict(range=[0,850]), showlegend=False, height=350)
     st.plotly_chart(fig, use_container_width=True)
     st.subheader("Reported physical collection context")
@@ -82,7 +119,7 @@ elif page == "Clean cooking transition":
     b.metric("EPC energy per lunch", "0.52–0.82 kWh")
     c.metric("Lunch share of fuel", "40–50%", "Report estimate")
     midpoint = pd.DataFrame({"Measure":["Annual collection hours (midpoint)","Potential hours saved (midpoint)"],"Hours":[630,290]})
-    fig = px.bar(midpoint, x="Measure", y="Hours", text="Hours", color="Measure", color_discrete_sequence=["#92400E","#16A34A"])
+    fig = px.bar(midpoint, x="Measure", y="Hours", text="Hours", color="Measure", color_discrete_sequence=[THEME["primary"],THEME["secondary"]])
     fig.update_layout(showlegend=False, height=350)
     st.plotly_chart(fig, use_container_width=True)
     st.caption("Midpoints illustrate scale only; this is not a measured before-and-after evaluation.")
@@ -115,7 +152,7 @@ elif page == "Scenario explorer":
     c.metric("Remaining hours / household", f"{remaining:,.0f}")
     d.metric("Aggregate hours saved", f"{saved_hours*realized:,.0f}")
     scenario = pd.DataFrame({"Category":["Current collection time","Potential time saved","Remaining collection time"],"Hours per household":[annual_hours,saved_hours,remaining]})
-    fig = px.bar(scenario, x="Category", y="Hours per household", text="Hours per household", color="Category", color_discrete_sequence=["#92400E","#16A34A","#D97706"])
+    fig = px.bar(scenario, x="Category", y="Hours per household", text="Hours per household", color="Category", color_discrete_sequence=[THEME["primary"],THEME["secondary"],THEME["accent"]])
     fig.update_layout(showlegend=False, height=380)
     st.plotly_chart(fig, use_container_width=True)
     st.caption("Aggregate result = selected hours saved × illustrative household count × assumed participation. Household count and participation are user-defined scenario assumptions, not source data.")
@@ -137,7 +174,9 @@ else:
         ["Electric lunch cooking energy","0.52–0.82 kWh","MECS (2026), Somali eCookbook"],
         ["Lunch share of fuel","40–50%","Boerrigter estimate"],
     ]
-    st.dataframe(pd.DataFrame(data,columns=["Indicator","Value","Source / note"]), use_container_width=True, hide_index=True)
+    source_register = pd.DataFrame(data,columns=["Indicator","Value","Source / note"])
+    st.dataframe(source_register, use_container_width=True, hide_index=True)
+    st.download_button("Download evidence register (CSV)", source_register.to_csv(index=False).encode("utf-8"), "clean_cooking_evidence_register.csv", "text/csv")
     st.subheader("References listed in the PDF")
     refs = [
         "Ali, D.A., Mohamud, M.A. & Tuyiragize, R. (2026). Determinants of household energy choices in Somalia. International Journal of Energy Economics and Policy, 16(1).",
@@ -152,4 +191,4 @@ else:
     st.markdown("**Evidence limitations**\n\n- The report says the figures are order-of-magnitude estimates and much supporting evidence comes from camps rather than Somali villages.\n- Survey percentages are reported for rural and nomadic households only; this is not a full national breakdown.\n- The supplied PDF does not contain raw household records, district-level values, or the calculation workbook.\n- Scenario totals depend on user-entered household counts and participation assumptions.")
 
 st.divider()
-st.caption("Clean Cooking Intelligence – Somalia | Based on Wilfred Boerrigter’s *Clean Cooking · Somalia* report and its cited references. Figures are source-derived unless explicitly labelled as user-defined scenario assumptions.")
+st.caption("Independent policy and research dashboard · Not an official publication or endorsement of the World Bank, IMF, or any other institution. Clean Cooking Intelligence – Somalia | Based on Wilfred Boerrigter’s *Clean Cooking · Somalia* report and its cited references. Figures are source-derived unless explicitly labelled as user-defined scenario assumptions.")
