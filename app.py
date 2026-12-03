@@ -96,8 +96,8 @@ if page == "5-minute briefing":
     t1,t2,t3,t4,t5 = st.tabs(["🔥 01 · The hidden cost", "⏱️ 02 · The time burden", "🛡️ 03 · Who carries it", "⚡ 04 · Why lunch", "🔎 05 · Evidence limits"])
     with t1:
         st.markdown("### Firewood is not free when time is the payment")
-        st.markdown("📊 The cited 2022 national household survey reports that **55.8% of rural** and **94.3% of nomadic households** cooked mainly with firewood.")
-        fuel_df = pd.DataFrame({"Household group":["Rural","Nomadic"],"Mainly firewood (%)":[55.8,94.3]})
+        st.markdown("📊 The cited 2022 national household survey reports that **55.8% of 🏡 rural** and **94.3% of 🐪 nomadic households** cooked mainly with firewood.")
+        fuel_df = pd.DataFrame({"Household group":["🏡 Rural","🐪 Nomadic"],"Mainly firewood (%)":[55.8,94.3]})
         fuel_fig = px.bar(fuel_df, x="Household group", y="Mainly firewood (%)", text="Mainly firewood (%)", range_y=[0,105], color="Household group", color_discrete_sequence=[THEME["secondary"],THEME["primary"]])
         fuel_fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside", hovertemplate="%{x}: %{y:.1f}%<extra></extra>")
         fuel_fig.update_layout(showlegend=False, height=330, yaxis_title="Share of households (%)")
@@ -146,7 +146,7 @@ elif page == "Explore the evidence":
     fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
     fig.update_layout(showlegend=False, height=400)
     st.plotly_chart(style_chart(fig), use_container_width=True)
-    st.metric("📈 Difference between reported groups", "38.5 percentage points", help="94.3% nomadic minus 55.8% rural.")
+    st.metric("📈 Difference between reported groups", "38.5 percentage points", help="94.3% 🐪 nomadic minus 55.8% 🏡 rural.")
     st.warning("⚠️ This is not a complete national fuel-mix profile: urban households and alternative fuels are not quantified in the supplied PDF.")
 
 elif page == "Time and economic burden":
@@ -242,7 +242,7 @@ elif page == "Sources and methodology":
         "📄 Boerrigter, W. (2026). eCooking on Somali minigrids. Dalka Capital Working Paper WP-2026-01.",
     ]
     for ref in refs: st.markdown(f"- {ref}")
-    st.markdown("⚠️ **Evidence limitations**\n\n- 🧭 The report says the figures are order-of-magnitude estimates and much supporting evidence comes from camps rather than Somali villages.\n- 📊 Survey percentages are reported for rural and nomadic households only; this is not a full national breakdown.\n- 📂 The supplied PDF does not contain raw household records, district-level values, or the calculation workbook.\n- 🎛️ Scenario totals depend on user-entered household counts and participation assumptions.")
+    st.markdown("⚠️ **Evidence limitations**\n\n- 🧭 The report says the figures are order-of-magnitude estimates and much supporting evidence comes from camps rather than Somali villages.\n- 📊 Survey percentages are reported for 🏡 rural and 🐪 nomadic households only; this is not a full national breakdown.\n- 📂 The supplied PDF does not contain raw household records, district-level values, or the calculation workbook.\n- 🎛️ Scenario totals depend on user-entered household counts and participation assumptions.")
 
 st.divider()
 st.caption("Independent policy and research dashboard · Not an official publication or endorsement of the World Bank, IMF, or any other institution. Clean Cooking Intelligence – Somalia | Based on Wilfred Boerrigter’s *Clean Cooking · Somalia* report and its cited references. Figures are source-derived unless explicitly labelled as user-defined scenario assumptions.")
