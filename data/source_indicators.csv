@@ -1,0 +1,13 @@
+indicator,value,unit,source_note,pdf_page
+Rural households mainly using firewood,55.8,%,2022 Somalia Integrated Household Budget Survey as cited in PDF,Page 2
+Nomadic households mainly using firewood,94.3,%,2022 Somalia Integrated Household Budget Survey as cited in PDF,Page 2
+Household firewood consumption,7.0,kg/day,"UNHCR Ethiopia, Gambella refugee camps",Page 3
+Firewood carried per trip,20.0,kg/trip,"UNHCR Ethiopia, Gambella refugee camps",Page 3
+Annual collection time lower estimate,500.0,hours/year,"Boerrigter (2026) estimate, WP-2026-01 equation 2",Page 5
+Annual collection time upper estimate,760.0,hours/year,"Boerrigter (2026) estimate, WP-2026-01 equation 2",Page 5
+Annual time saved lower estimate,200.0,hours/year,Boerrigter (2026) estimate; MECS 2026 and WP-2026-01,Page 7
+Annual time saved upper estimate,380.0,hours/year,Boerrigter (2026) estimate; MECS 2026 and WP-2026-01,Page 7
+Electric pressure cooker lunch energy lower,0.52,kWh,"MECS (2026), Somali e-Cookbook",Page 7
+Electric pressure cooker lunch energy upper,0.82,kWh,"MECS (2026), Somali e-Cookbook",Page 7
+Lunch share of fuel lower,40.0,%,Boerrigter (2026) estimate,Page 7
+Lunch share of fuel upper,50.0,%,Boerrigter (2026) estimate,Page 7
