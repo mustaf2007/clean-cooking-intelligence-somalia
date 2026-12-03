@@ -48,6 +48,9 @@ st.markdown(f"""<style>
 .stApp {{ background: {THEME["bg"]}; color: {THEME["text"]}; }}
 [data-testid="stSidebar"] {{ background: {THEME["sidebar"]}; }}
 [data-testid="stSidebar"] * {{ color: #F4F7FA !important; }}
+[data-testid="stSidebar"] div[data-baseweb="select"] > div {{ background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.24); }}
+[data-testid="stSidebar"] input {{ color: #FFFFFF !important; }}
+[data-testid="stSidebar"] [role="radiogroup"] label {{ color: #F4F7FA !important; }}
 .block-container {{ max-width: 1440px; padding-top: 2.1rem; padding-bottom: 3rem; }}
 [data-testid="stMetric"] {{ background: {THEME["surface"]}; border: 1px solid {THEME["border"]}; border-radius: 13px; padding: 17px 18px; box-shadow: 0 2px 10px rgba(20,40,60,.035); }}
 [data-testid="stMetricLabel"] {{ color: {THEME["muted"]}; font-size: .82rem; }}
