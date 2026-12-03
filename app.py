@@ -102,7 +102,7 @@ if page == "5-minute briefing":
         fuel_fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside", hovertemplate="%{x}: %{y:.1f}%<extra></extra>")
         fuel_fig.update_layout(showlegend=False, height=330, yaxis_title="Share of households (%)")
         st.plotly_chart(style_chart(fuel_fig), use_container_width=True)
-        st.caption("Source: Ali, Mohamud & Tuyiragize (2026), Somalia Integrated Household Budget Survey 2022, as cited on page 2. The report excerpt does not provide an urban comparison.")
+        st.caption("📚 Source: Ali, Mohamud & Tuyiragize (2026), Somalia Integrated Household Budget Survey 2022, as cited on page 2. The report excerpt does not provide an urban comparison.")
     with t2:
         st.markdown("### The household pays in hours")
         a,b = st.columns(2)
@@ -113,13 +113,13 @@ if page == "5-minute briefing":
         time_fig.update_traces(textposition="outside", hovertemplate="%{x} estimate: %{y:,} hours/year<extra></extra>")
         time_fig.update_layout(showlegend=False, height=300, yaxis_title="Hours per household per year")
         st.plotly_chart(style_chart(time_fig), use_container_width=True)
-        st.caption("Author estimate in WP-2026-01, equation 2: 2.45 trips/week × 4–6 hours/trip × 52 weeks. The arithmetic gives 509.6–764.4 hours, rounded in the report to 500–760.")
+        st.caption("🧮 Author estimate in WP-2026-01, equation 2: 2.45 trips/week × 4–6 hours/trip × 52 weeks. The arithmetic gives 509.6–764.4 hours, rounded in the report to 500–760.")
     with t3:
         st.markdown("### The burden is gendered — and can involve protection risks")
         st.markdown("👩‍🌾 The report says collection is unpaid and done **almost entirely by women and girls**. 🛡️ It also cites protection risks when women and children travel far from home to collect firewood.")
-        st.warning("This is qualitative evidence, not a national prevalence rate.")
+        st.warning("⚠️ This is qualitative evidence, not a national prevalence rate.")
         st.markdown("- **UNFPA Somalia (Jan–Jul 2024):** risks were recorded in every village assessed in one Somali state.\n- **ACTED & WOCCA (2018):** a safety audit covered 35 sites in Baidoa.\n- **Oxfam America (2011):** a woman interviewed in Hilaweyn camp, Dollo Ado, described a collection journey lasting from morning to afternoon.")
-        st.caption("The sources differ in date, location and population. They should not be combined into a single national statistic.")
+        st.caption("⚠️ The sources differ in date, location and population. They should not be combined into a single national statistic.")
     with t4:
         st.markdown("### The proposed starting point is lunch — not full electrification")
         a,b,c = st.columns(3)
@@ -127,31 +127,31 @@ if page == "5-minute briefing":
         b.metric("⚡ Electric pressure cooker", "0.52–0.82 kWh", "Per lunch")
         c.metric("🍲 Lunch share of fuel", "40–50%", "Author estimate")
         st.markdown("☀️ The report’s logic is that lunch is the main Somali meal and coincides with peak solar output. Moving only lunch to an electric pressure cooker is presented as a practical first step.")
-        st.caption("Sources: MECS (2026), Somali eCookbook; Boerrigter, WP-2026-01. This is an estimate, not a measured before-and-after result.")
+        st.caption("📚 Sources: MECS (2026), Somali eCookbook; Boerrigter, WP-2026-01. This is an estimate, not a measured before-and-after result.")
     with t5:
         st.markdown("### What can — and cannot — be concluded")
-        st.success("The report makes a case for examining lunch-time electric cooking as a targeted way to reduce unpaid firewood-collection time.")
+        st.success("✓ The report makes a case for examining lunch-time electric cooking as a targeted way to reduce unpaid firewood-collection time.")
         st.markdown("⚠️ **It does not establish:**")
         st.markdown("- 🌍 A nationally representative estimate of firewood collection time across Somali villages.\n- 🔌 Actual adoption, affordability or reliability of electric cooking.\n- 📉 Verified household-level savings after implementation.\n- 💼 A full investment case, tariff model or cost-benefit analysis.")
-        st.warning("The report explicitly describes the figures as order-of-magnitude only; most supporting data come from camps, not Somali villages.")
-    with st.expander("Read the calculation and source details"):
+        st.warning("⚠️ The report explicitly describes the figures as order-of-magnitude only; most supporting data come from camps, not Somali villages.")
+    with st.expander("🧮 Read the calculation and source details"):
         st.latex(r"2.45\ trips/week \times 4\text{–}6\ hours/trip \times 52\ weeks/year")
         st.markdown("The calculation produces 509.6–764.4 hours/year; the report rounds this to 500–760. The 200–380 hours potentially saved is a separate author estimate associated with shifting lunch to electric cooking.")
-        st.caption("Primary source: Wilfred Boerrigter, *Clean Cooking · Somalia*, pages 2–10; working paper WP-2026-01 is referenced by the report.")
+        st.caption("📖 Primary source: Wilfred Boerrigter, *Clean Cooking · Somalia*, pages 2–10; working paper WP-2026-01 is referenced by the report.")
 elif page == "Explore the evidence":
     st.subheader("📊 How common is firewood cooking in the cited survey?")
-    st.markdown("The report cites the 2022 Somalia Integrated Household Budget Survey for the share of rural and nomadic households cooking mainly with firewood.")
+    st.markdown("📊 The report cites the 2022 Somalia Integrated Household Budget Survey for the share of rural and nomadic households cooking mainly with firewood.")
     df = pd.DataFrame({"Household group":["Rural","Nomadic"],"Mainly firewood (%)":[55.8,94.3]})
     fig = px.bar(df, x="Household group", y="Mainly firewood (%)", text="Mainly firewood (%)", range_y=[0,105], color="Household group", color_discrete_sequence=[THEME["secondary"],THEME["primary"]])
     fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
     fig.update_layout(showlegend=False, height=400)
     st.plotly_chart(style_chart(fig), use_container_width=True)
     st.metric("📈 Difference between reported groups", "38.5 percentage points", help="94.3% nomadic minus 55.8% rural.")
-    st.warning("This is not a complete national fuel-mix profile: urban households and alternative fuels are not quantified in the supplied PDF.")
+    st.warning("⚠️ This is not a complete national fuel-mix profile: urban households and alternative fuels are not quantified in the supplied PDF.")
 
 elif page == "Time and economic burden":
     st.subheader("⏱️ What does free firewood cost in time?")
-    st.markdown("The report estimates 500–760 hours per year per household, equivalent to approximately 10–15 hours each week.")
+    st.markdown("⏱️ The report estimates 500–760 hours per year per household, equivalent to approximately 10–15 hours each week.")
     a,b,c = st.columns(3)
     a.metric("🕒 Annual hours", "500–760")
     b.metric("📅 Weekly hours", "10–15")
@@ -163,11 +163,11 @@ elif page == "Time and economic burden":
     p,q = st.columns(2)
     p.metric("🪵 Estimated daily household wood use", "≈7 kg")
     q.metric("🏋️ Reported load carried per trip", "≈20 kg")
-    st.caption("The 20 kg load and collection-time account are from refugee/camp contexts and should not be treated as nationally representative measurements.")
+    st.caption("⚠️ The 20 kg load and collection-time account are from refugee/camp contexts and should not be treated as nationally representative measurements.")
 
 elif page == "Clean cooking transition":
     st.subheader("⚡ Start with lunch — not full electrification")
-    st.markdown("The report argues that moving only lunch to an electric pressure cooker could save an estimated 200–380 hours annually. It links this intervention to the main Somali meal and the period when solar output peaks.")
+    st.markdown("⚡ The report argues that moving only lunch to an electric pressure cooker could save an estimated 200–380 hours annually. ☀️ It links this intervention to the main Somali meal and the period when solar output peaks.")
     a,b,c = st.columns(3)
     a.metric("🌱 Potential time saved", "200–380 hrs/year")
     b.metric("🔌 EPC energy per lunch", "0.52–0.82 kWh")
@@ -176,20 +176,20 @@ elif page == "Clean cooking transition":
     fig = px.bar(midpoint, x="Measure", y="Hours", text="Hours", color="Measure", color_discrete_sequence=[THEME["primary"],THEME["secondary"]])
     fig.update_layout(showlegend=False, height=350)
     st.plotly_chart(style_chart(fig), use_container_width=True)
-    st.caption("Midpoints illustrate scale only; this is not a measured before-and-after evaluation.")
+    st.caption("ℹ️ Midpoints illustrate scale only; this is not a measured before-and-after evaluation.")
     st.markdown("- 🎯 The intervention is partial fuel substitution, not a claim that all cooking shifts to electricity.\n- ⚠️ The PDF does not provide electricity tariffs, appliance costs, affordability, grid reliability, or measured adoption rates.\n- 📊 Those variables are needed for a full cost-benefit or investment model.")
 
 elif page == "Gender and protection":
     st.subheader("🛡️ Who carries the burden?")
-    st.markdown("The report states that firewood collection is unpaid and done almost entirely by women and girls. It also cites protection concerns when women and children travel far from home to collect firewood.")
-    st.warning("The source provides qualitative protection evidence, not a quantified national prevalence estimate.")
-    st.markdown("**Evidence cited in the report**")
+    st.markdown("👩‍🌾 The report states that firewood collection is unpaid and done almost entirely by women and girls. 🛡️ It also cites protection concerns when women and children travel far from home to collect firewood.")
+    st.warning("⚠️ The source provides qualitative protection evidence, not a quantified national prevalence estimate.")
+    st.markdown("📚 **Evidence cited in the report**")
     st.markdown("- UNFPA Somalia GBV brief (January–July 2024): risks were recorded in every village assessed in one Somali state.\n- ACTED & WOCCA (2018): a safety audit of 35 sites in Baidoa found related concerns.\n- Oxfam America (2011): an account from Hilaweyn camp, Dollo Ado, described a collection trip taking from 7 a.m. to 1 p.m., with three hours to reach the wood.")
-    st.caption("These sources have different dates, geographies and populations; they should not be combined into one prevalence statistic.")
+    st.caption("⚠️ These sources have different dates, geographies and populations; they should not be combined into one prevalence statistic.")
 
 elif page == "Scenario explorer":
     st.subheader("🎛️ Explore the potential time-saving range")
-    st.markdown("Adjust the report-referenced ranges to explore arithmetic implications. This is a sensitivity tool, not a forecast or impact evaluation.")
+    st.markdown("🎛️ Adjust the report-referenced ranges to explore arithmetic implications. This is a sensitivity tool, not a forecast or impact evaluation.")
     left,right = st.columns(2)
     with left:
         annual_hours = st.slider("Annual firewood collection hours", 500, 760, 630, 10)
@@ -209,14 +209,14 @@ elif page == "Scenario explorer":
     fig = px.bar(scenario, x="Category", y="Hours per household", text="Hours per household", color="Category", color_discrete_sequence=[THEME["primary"],THEME["secondary"],THEME["accent"]])
     fig.update_layout(showlegend=False, height=380)
     st.plotly_chart(style_chart(fig), use_container_width=True)
-    st.caption("Aggregate result = selected hours saved × illustrative household count × assumed participation. Household count and participation are user-defined scenario assumptions, not source data.")
-    st.download_button("Download scenario as CSV", scenario.to_csv(index=False).encode("utf-8"), "clean_cooking_scenario.csv", "text/csv")
+    st.caption("🧮 Aggregate result = selected hours saved × illustrative household count × assumed participation. Household count and participation are user-defined scenario assumptions, not source data.")
+    st.download_button("⬇️ Download scenario as CSV", scenario.to_csv(index=False).encode("utf-8"), "clean_cooking_scenario.csv", "text/csv")
 
 elif page == "Sources and methodology":
     st.subheader("📚 Sources and methodology")
-    st.markdown("**Annual collection-time estimate**")
+    st.markdown("🧮 **Annual collection-time estimate**")
     st.latex(r"2.45\ trips/week \times 4\text{–}6\ hours/trip \times 52\ weeks/year")
-    st.markdown("This gives 509.6–764.4 hours/year arithmetically, which the report rounds to 500–760 hours/year.")
+    st.markdown("📌 This gives 509.6–764.4 hours/year arithmetically, which the report rounds to 500–760 hours/year.")
     data = [
         ["Mainly firewood, rural households","55.8%","2022 Somalia Integrated Household Budget Survey, as cited"],
         ["Mainly firewood, nomadic households","94.3%","2022 Somalia Integrated Household Budget Survey, as cited"],
@@ -230,16 +230,16 @@ elif page == "Sources and methodology":
     ]
     source_register = pd.DataFrame(data,columns=["Indicator","Value","Source / note"])
     st.dataframe(source_register, use_container_width=True, hide_index=True)
-    st.download_button("Download evidence register (CSV)", source_register.to_csv(index=False).encode("utf-8"), "clean_cooking_evidence_register.csv", "text/csv")
+    st.download_button("⬇️ Download evidence register (CSV)", source_register.to_csv(index=False).encode("utf-8"), "clean_cooking_evidence_register.csv", "text/csv")
     st.subheader("🔎 References listed in the PDF")
     refs = [
-        "Ali, D.A., Mohamud, M.A. & Tuyiragize, R. (2026). Determinants of household energy choices in Somalia. International Journal of Energy Economics and Policy, 16(1).",
-        "UNHCR Ethiopia. Access to energy: safeguarding refugee women and girls.",
-        "Oxfam America (2011). Fleeing famine and drought in Somalia.",
-        "UNFPA Somalia (2024). Gender-based violence brief, January–July 2024.",
-        "ACTED & WOCCA (2018). Safety audit, Baidoa.",
-        "MECS (2026). Cooking with Power: the Somali e-Cookbook.",
-        "Boerrigter, W. (2026). eCooking on Somali minigrids. Dalka Capital Working Paper WP-2026-01.",
+        "📊 Ali, D.A., Mohamud, M.A. & Tuyiragize, R. (2026). Determinants of household energy choices in Somalia. International Journal of Energy Economics and Policy, 16(1).",
+        "🪵 UNHCR Ethiopia. Access to energy: safeguarding refugee women and girls.",
+        "🕒 Oxfam America (2011). Fleeing famine and drought in Somalia.",
+        "🛡️ UNFPA Somalia (2024). Gender-based violence brief, January–July 2024.",
+        "📍 ACTED & WOCCA (2018). Safety audit, Baidoa.",
+        "⚡ MECS (2026). Cooking with Power: the Somali e-Cookbook.",
+        "📄 Boerrigter, W. (2026). eCooking on Somali minigrids. Dalka Capital Working Paper WP-2026-01.",
     ]
     for ref in refs: st.markdown(f"- {ref}")
     st.markdown("⚠️ **Evidence limitations**\n\n- 🧭 The report says the figures are order-of-magnitude estimates and much supporting evidence comes from camps rather than Somali villages.\n- 📊 Survey percentages are reported for rural and nomadic households only; this is not a full national breakdown.\n- 📂 The supplied PDF does not contain raw household records, district-level values, or the calculation workbook.\n- 🎛️ Scenario totals depend on user-entered household counts and participation assumptions.")
