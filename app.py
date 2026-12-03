@@ -32,26 +32,6 @@ def style_chart(fig):
         legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=THEME["text"])))
     return fig
 
-st.markdown(f"""<style>
-.stApp { background: {THEME["bg"]}; color: {THEME["text"]}; }
-[data-testid="stSidebar"] { background: {THEME["sidebar"]}; }
-[data-testid="stSidebar"] * { color: #F4F7FA !important; }
-.block-container { max-width: 1440px; padding-top: 2.1rem; padding-bottom: 3rem; }
-[data-testid="stMetric"] { background: {THEME["surface"]}; border: 1px solid {THEME["border"]}; border-radius: 13px; padding: 17px 18px; box-shadow: 0 2px 10px rgba(20,40,60,.035); }
-[data-testid="stMetricLabel"] { color: {THEME["muted"]}; font-size: .82rem; }
-[data-testid="stMetricValue"] { color: {THEME["primary"]}; font-weight: 700; }
-hr { border-color: {THEME["border"]}; }
-.hero { background: linear-gradient(115deg, {THEME["sidebar"]}, {THEME["primary"]}); border-radius: 18px; padding: 28px 32px; margin: 0 0 22px 0; color: #FFFFFF; }
-.hero .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; opacity: .78; font-weight: 700; }
-.hero h1 { color: #FFFFFF; font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.12; margin: 9px 0 10px 0; }
-.hero p { color: #E2EAF1; max-width: 900px; margin: 0; font-size: 1rem; }
-.section-kicker { color: {THEME["secondary"]}; font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-[data-testid="stDataFrame"] { border: 1px solid {THEME["border"]}; border-radius: 12px; overflow: hidden; }
-</style>
-<div class="hero"><div class="eyebrow">Somalia · Clean cooking · Policy intelligence</div><h1>Clean Cooking Intelligence</h1><p>Evidence, household time burdens and the potential role of electric cooking — presented for research, policy dialogue and investment discussion.</p></div>""", unsafe_allow_html=True)
-st.caption("Evidence synthesis based on Wilfred Boerrigter, *Clean Cooking · Somalia* | Independent research presentation")
-st.info("This dashboard restructures the figures and evidence in Wilfred Boerrigter’s *Clean Cooking · Somalia* report. It is not an independent survey or impact evaluation. The report cautions that these are order-of-magnitude estimates and that much supporting evidence comes from camps rather than Somali villages.")
-
 with st.sidebar:
     st.markdown("### CLEAN COOKING INTELLIGENCE")
     st.caption("SOMALIA · POLICY & EVIDENCE")
@@ -62,6 +42,28 @@ with st.sidebar:
     page = st.radio("Dashboard section", ["Executive overview", "Household energy profile", "Time and economic burden", "Clean cooking transition", "Gender and protection", "Scenario explorer", "Methodology and sources"])
     st.divider()
     st.caption("Primary report: Wilfred Boerrigter, *Clean Cooking · Somalia* (Dalka Capital).")
+
+
+st.markdown(f"""<style>
+.stApp {{ background: {THEME["bg"]}; color: {THEME["text"]}; }}
+[data-testid="stSidebar"] {{ background: {THEME["sidebar"]}; }}
+[data-testid="stSidebar"] * {{ color: #F4F7FA !important; }}
+.block-container {{ max-width: 1440px; padding-top: 2.1rem; padding-bottom: 3rem; }}
+[data-testid="stMetric"] {{ background: {THEME["surface"]}; border: 1px solid {THEME["border"]}; border-radius: 13px; padding: 17px 18px; box-shadow: 0 2px 10px rgba(20,40,60,.035); }}
+[data-testid="stMetricLabel"] {{ color: {THEME["muted"]}; font-size: .82rem; }}
+[data-testid="stMetricValue"] {{ color: {THEME["primary"]}; font-weight: 700; }}
+hr {{ border-color: {THEME["border"]}; }}
+.hero {{ background: linear-gradient(115deg, {THEME["sidebar"]}, {THEME["primary"]}); border-radius: 18px; padding: 28px 32px; margin: 0 0 22px 0; color: #FFFFFF; }}
+.hero .eyebrow {{ letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; opacity: .78; font-weight: 700; }}
+.hero h1 {{ color: #FFFFFF; font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.12; margin: 9px 0 10px 0; }}
+.hero p {{ color: #E2EAF1; max-width: 900px; margin: 0; font-size: 1rem; }}
+.section-kicker {{ color: {THEME["secondary"]}; font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }}
+[data-testid="stDataFrame"] {{ border: 1px solid {THEME["border"]}; border-radius: 12px; overflow: hidden; }}
+</style>
+<div class="hero"><div class="eyebrow">Somalia · Clean cooking · Policy intelligence</div><h1>Clean Cooking Intelligence</h1><p>Evidence, household time burdens and the potential role of electric cooking — presented for research, policy dialogue and investment discussion.</p></div>""", unsafe_allow_html=True)
+st.caption("Evidence synthesis based on Wilfred Boerrigter, *Clean Cooking · Somalia* | Independent research presentation")
+st.info("This dashboard restructures the figures and evidence in Wilfred Boerrigter’s *Clean Cooking · Somalia* report. It is not an independent survey or impact evaluation. The report cautions that these are order-of-magnitude estimates and that much supporting evidence comes from camps rather than Somali villages.")
+
 
 if page == "Executive overview":
     st.subheader("The central policy insight")
@@ -88,10 +90,10 @@ elif page == "Household energy profile":
     st.subheader("Household energy profile")
     st.markdown("The report cites the 2022 Somalia Integrated Household Budget Survey for the share of rural and nomadic households cooking mainly with firewood.")
     df = pd.DataFrame({"Household group":["Rural","Nomadic"],"Mainly firewood (%)":[55.8,94.3]})
-    fig = px.bar(df, x="Household group", y="Mainly firewood (%)", text="Mainly firewood (%)", range_y=[0,105], color="Household group", color_discrete_sequence=["#D97706","#92400E"])
+    fig = px.bar(df, x="Household group", y="Mainly firewood (%)", text="Mainly firewood (%)", range_y=[0,105], color="Household group", color_discrete_sequence=[THEME["secondary"],THEME["primary"]])
     fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
     fig.update_layout(showlegend=False, height=400)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
     st.metric("Difference between reported groups", "38.5 percentage points", help="94.3% nomadic minus 55.8% rural.")
     st.warning("This is not a complete national fuel-mix profile: urban households and alternative fuels are not quantified in the supplied PDF.")
 
@@ -104,7 +106,7 @@ elif page == "Time and economic burden":
     c.metric("Trips per week (assumption)", "2.45")
     fig = go.Figure(go.Bar(x=["Low estimate","High estimate"], y=[500,760], marker_color=[THEME["secondary"],THEME["primary"]], text=["500 hrs","760 hrs"], textposition="outside"))
     fig.update_layout(yaxis_title="Hours per household per year", yaxis=dict(range=[0,850]), showlegend=False, height=350)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
     st.subheader("Reported physical collection context")
     p,q = st.columns(2)
     p.metric("Estimated daily household wood use", "≈7 kg")
@@ -121,7 +123,7 @@ elif page == "Clean cooking transition":
     midpoint = pd.DataFrame({"Measure":["Annual collection hours (midpoint)","Potential hours saved (midpoint)"],"Hours":[630,290]})
     fig = px.bar(midpoint, x="Measure", y="Hours", text="Hours", color="Measure", color_discrete_sequence=[THEME["primary"],THEME["secondary"]])
     fig.update_layout(showlegend=False, height=350)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
     st.caption("Midpoints illustrate scale only; this is not a measured before-and-after evaluation.")
     st.markdown("- The intervention is partial fuel substitution, not a claim that all cooking shifts to electricity.\n- The PDF does not provide electricity tariffs, appliance costs, affordability, grid reliability, or measured adoption rates.\n- Those variables are needed for a full cost-benefit or investment model.")
 
@@ -154,7 +156,7 @@ elif page == "Scenario explorer":
     scenario = pd.DataFrame({"Category":["Current collection time","Potential time saved","Remaining collection time"],"Hours per household":[annual_hours,saved_hours,remaining]})
     fig = px.bar(scenario, x="Category", y="Hours per household", text="Hours per household", color="Category", color_discrete_sequence=[THEME["primary"],THEME["secondary"],THEME["accent"]])
     fig.update_layout(showlegend=False, height=380)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
     st.caption("Aggregate result = selected hours saved × illustrative household count × assumed participation. Household count and participation are user-defined scenario assumptions, not source data.")
     st.download_button("Download scenario as CSV", scenario.to_csv(index=False).encode("utf-8"), "clean_cooking_scenario.csv", "text/csv")
 
