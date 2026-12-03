@@ -4,7 +4,8 @@ An interactive policy and research dashboard based on Wilfred Boerrigter's *Clea
 
 ## Dashboard features
 
-- Executive overview and key policy messages
+- Five-minute guided briefing that communicates the report's core argument in five steps
+- Evidence exploration, time burden, gender and protection, lunch-time electric cooking, scenario analysis and methodology
 - Household firewood-use profile
 - Annual and weekly time-burden estimates
 - Lunch-time electric cooking transition evidence
