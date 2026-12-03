@@ -40,7 +40,20 @@ with st.sidebar:
     THEME = THEMES[THEME_NAME]
     st.divider()
     st.header("Explore the evidence")
-    page = st.radio("Dashboard section", ["5-minute briefing", "Explore the evidence", "Time and economic burden", "Clean cooking transition", "Gender and protection", "Scenario explorer", "Sources and methodology"])
+    page_icons = {
+        "5-minute briefing": "🧭",
+        "Explore the evidence": "📊",
+        "Time and economic burden": "⏱️",
+        "Clean cooking transition": "⚡",
+        "Gender and protection": "🛡️",
+        "Scenario explorer": "🎛️",
+        "Sources and methodology": "📚",
+    }
+    page = st.radio(
+        "Dashboard section",
+        list(page_icons.keys()),
+        format_func=lambda item: f"{page_icons[item]}  {item}",
+    )
     st.divider()
     st.caption("Primary report: Wilfred Boerrigter, *Clean Cooking · Somalia* (Dalka Capital).")
 
@@ -72,7 +85,7 @@ st.caption("Evidence note: this is a synthesis of the cited report, not a new su
 
 if page == "5-minute briefing":
     st.markdown('<div class="section-kicker">A five-minute route through the report</div>', unsafe_allow_html=True)
-    st.subheader("The message in five steps")
+    st.subheader("🧭 The message in five steps")
     st.markdown("The report reframes firewood as an energy source with a hidden household cost: unpaid collection time and protection risks. Its proposed entry point is deliberately narrow — move lunch, not every meal, to electric cooking.")
     k1,k2,k3,k4 = st.columns(4)
     k1.metric("Rural households mainly using firewood", "55.8%", "2022 survey, as cited")
@@ -80,7 +93,7 @@ if page == "5-minute briefing":
     k3.metric("Annual collection time", "500–760 hrs", "Per household; author estimate")
     k4.metric("Potential annual time saved", "200–380 hrs", "Lunch shifted to electric cooking; estimate")
     st.divider()
-    t1,t2,t3,t4,t5 = st.tabs(["01 · The hidden cost", "02 · The time burden", "03 · Who carries it", "04 · Why lunch", "05 · Evidence limits"])
+    t1,t2,t3,t4,t5 = st.tabs(["🔥 01 · The hidden cost", "⏱️ 02 · The time burden", "🛡️ 03 · Who carries it", "⚡ 04 · Why lunch", "🔎 05 · Evidence limits"])
     with t1:
         st.markdown("### Firewood is not free when time is the payment")
         st.markdown("The cited 2022 national household survey reports that **55.8% of rural** and **94.3% of nomadic households** cooked mainly with firewood.")
@@ -126,7 +139,7 @@ if page == "5-minute briefing":
         st.markdown("The calculation produces 509.6–764.4 hours/year; the report rounds this to 500–760. The 200–380 hours potentially saved is a separate author estimate associated with shifting lunch to electric cooking.")
         st.caption("Primary source: Wilfred Boerrigter, *Clean Cooking · Somalia*, pages 2–10; working paper WP-2026-01 is referenced by the report.")
 elif page == "Explore the evidence":
-    st.subheader("How common is firewood cooking in the cited survey?")
+    st.subheader("📊 How common is firewood cooking in the cited survey?")
     st.markdown("The report cites the 2022 Somalia Integrated Household Budget Survey for the share of rural and nomadic households cooking mainly with firewood.")
     df = pd.DataFrame({"Household group":["Rural","Nomadic"],"Mainly firewood (%)":[55.8,94.3]})
     fig = px.bar(df, x="Household group", y="Mainly firewood (%)", text="Mainly firewood (%)", range_y=[0,105], color="Household group", color_discrete_sequence=[THEME["secondary"],THEME["primary"]])
@@ -137,7 +150,7 @@ elif page == "Explore the evidence":
     st.warning("This is not a complete national fuel-mix profile: urban households and alternative fuels are not quantified in the supplied PDF.")
 
 elif page == "Time and economic burden":
-    st.subheader("What does free firewood cost in time?")
+    st.subheader("⏱️ What does free firewood cost in time?")
     st.markdown("The report estimates 500–760 hours per year per household, equivalent to approximately 10–15 hours each week.")
     a,b,c = st.columns(3)
     a.metric("Annual hours", "500–760")
@@ -146,14 +159,14 @@ elif page == "Time and economic burden":
     fig = go.Figure(go.Bar(x=["Low estimate","High estimate"], y=[500,760], marker_color=[THEME["secondary"],THEME["primary"]], text=["500 hrs","760 hrs"], textposition="outside"))
     fig.update_layout(yaxis_title="Hours per household per year", yaxis=dict(range=[0,850]), showlegend=False, height=350)
     st.plotly_chart(style_chart(fig), use_container_width=True)
-    st.subheader("Reported physical collection context")
+    st.subheader("🪵 Reported physical collection context")
     p,q = st.columns(2)
     p.metric("Estimated daily household wood use", "≈7 kg")
     q.metric("Reported load carried per trip", "≈20 kg")
     st.caption("The 20 kg load and collection-time account are from refugee/camp contexts and should not be treated as nationally representative measurements.")
 
 elif page == "Clean cooking transition":
-    st.subheader("Start with lunch — not full electrification")
+    st.subheader("⚡ Start with lunch — not full electrification")
     st.markdown("The report argues that moving only lunch to an electric pressure cooker could save an estimated 200–380 hours annually. It links this intervention to the main Somali meal and the period when solar output peaks.")
     a,b,c = st.columns(3)
     a.metric("Potential time saved", "200–380 hrs/year")
@@ -167,7 +180,7 @@ elif page == "Clean cooking transition":
     st.markdown("- The intervention is partial fuel substitution, not a claim that all cooking shifts to electricity.\n- The PDF does not provide electricity tariffs, appliance costs, affordability, grid reliability, or measured adoption rates.\n- Those variables are needed for a full cost-benefit or investment model.")
 
 elif page == "Gender and protection":
-    st.subheader("Who carries the burden?")
+    st.subheader("🛡️ Who carries the burden?")
     st.markdown("The report states that firewood collection is unpaid and done almost entirely by women and girls. It also cites protection concerns when women and children travel far from home to collect firewood.")
     st.warning("The source provides qualitative protection evidence, not a quantified national prevalence estimate.")
     st.markdown("**Evidence cited in the report**")
@@ -175,7 +188,7 @@ elif page == "Gender and protection":
     st.caption("These sources have different dates, geographies and populations; they should not be combined into one prevalence statistic.")
 
 elif page == "Scenario explorer":
-    st.subheader("Explore the potential time-saving range")
+    st.subheader("🎛️ Explore the potential time-saving range")
     st.markdown("Adjust the report-referenced ranges to explore arithmetic implications. This is a sensitivity tool, not a forecast or impact evaluation.")
     left,right = st.columns(2)
     with left:
@@ -200,7 +213,7 @@ elif page == "Scenario explorer":
     st.download_button("Download scenario as CSV", scenario.to_csv(index=False).encode("utf-8"), "clean_cooking_scenario.csv", "text/csv")
 
 elif page == "Sources and methodology":
-    st.subheader("Sources and methodology")
+    st.subheader("📚 Sources and methodology")
     st.markdown("**Annual collection-time estimate**")
     st.latex(r"2.45\ trips/week \times 4\text{–}6\ hours/trip \times 52\ weeks/year")
     st.markdown("This gives 509.6–764.4 hours/year arithmetically, which the report rounds to 500–760 hours/year.")
@@ -218,7 +231,7 @@ elif page == "Sources and methodology":
     source_register = pd.DataFrame(data,columns=["Indicator","Value","Source / note"])
     st.dataframe(source_register, use_container_width=True, hide_index=True)
     st.download_button("Download evidence register (CSV)", source_register.to_csv(index=False).encode("utf-8"), "clean_cooking_evidence_register.csv", "text/csv")
-    st.subheader("References listed in the PDF")
+    st.subheader("🔎 References listed in the PDF")
     refs = [
         "Ali, D.A., Mohamud, M.A. & Tuyiragize, R. (2026). Determinants of household energy choices in Somalia. International Journal of Energy Economics and Policy, 16(1).",
         "UNHCR Ethiopia. Access to energy: safeguarding refugee women and girls.",
