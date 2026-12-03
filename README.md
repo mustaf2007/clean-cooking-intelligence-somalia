@@ -13,10 +13,14 @@ An interactive policy and research dashboard based on Wilfred Boerrigter's *Clea
 - Interactive, clearly labelled scenario explorer
 - Methodology, source register and CSV downloads
 - Unified visual system combining institutional policy presentation, research-first evidence communication, and clean-energy transition styling
-- Four selectable appearance themes: Institutional policy briefing, Research evidence-first, Energy transition sustainability, and Midnight presentation
+- Five clearly named appearance palettes: Light, Dark, Green, Blue, and Sand
 - Consistent KPI cards, chart typography, spacing, colour hierarchy, source register, and downloadable evidence data
 
-## Design system\n\nThe default Institutional theme is designed for formal policy and donor briefings. The Research theme emphasizes editorial clarity and source traceability. The Energy Transition theme uses a sustainability-led palette for clean-cooking and energy discussions. Midnight is available for presentation environments. All themes share the same information hierarchy and chart styling; changing appearance does not alter the underlying evidence or calculations.\n\n## Run locally
+## Design system
+
+The dashboard offers five named appearance palettes: **Light**, **Dark**, **Green**, **Blue**, and **Sand**. The selector is labelled “Appearance” in the sidebar. Each palette is applied consistently to the page background, sidebar, metric cards, typography, borders, and charts. Changing appearance does not alter the underlying evidence or calculations.
+
+## Run locally
 
 ```bash
 python -m venv .venv
