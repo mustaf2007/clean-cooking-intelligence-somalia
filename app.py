@@ -86,7 +86,7 @@ st.caption("Evidence note: this is a synthesis of the cited report, not a new su
 if page == "5-minute briefing":
     st.markdown('<div class="section-kicker">A five-minute route through the report</div>', unsafe_allow_html=True)
     st.subheader("🧭 The message in five steps")
-    st.markdown("The report reframes firewood as an energy source with a hidden household cost: unpaid collection time and protection risks. Its proposed entry point is deliberately narrow — move lunch, not every meal, to electric cooking.")
+    st.markdown("🔥 The report reframes firewood as an energy source with a hidden household cost: unpaid collection time and protection risks. Its proposed entry point is deliberately narrow — move lunch, not every meal, to electric cooking.")
     k1,k2,k3,k4 = st.columns(4)
     k1.metric("Rural households mainly using firewood", "55.8%", "2022 survey, as cited")
     k2.metric("Nomadic households mainly using firewood", "94.3%", "2022 survey, as cited")
@@ -96,7 +96,7 @@ if page == "5-minute briefing":
     t1,t2,t3,t4,t5 = st.tabs(["🔥 01 · The hidden cost", "⏱️ 02 · The time burden", "🛡️ 03 · Who carries it", "⚡ 04 · Why lunch", "🔎 05 · Evidence limits"])
     with t1:
         st.markdown("### Firewood is not free when time is the payment")
-        st.markdown("The cited 2022 national household survey reports that **55.8% of rural** and **94.3% of nomadic households** cooked mainly with firewood.")
+        st.markdown("📊 The cited 2022 national household survey reports that **55.8% of rural** and **94.3% of nomadic households** cooked mainly with firewood.")
         fuel_df = pd.DataFrame({"Household group":["Rural","Nomadic"],"Mainly firewood (%)":[55.8,94.3]})
         fuel_fig = px.bar(fuel_df, x="Household group", y="Mainly firewood (%)", text="Mainly firewood (%)", range_y=[0,105], color="Household group", color_discrete_sequence=[THEME["secondary"],THEME["primary"]])
         fuel_fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside", hovertemplate="%{x}: %{y:.1f}%<extra></extra>")
@@ -116,7 +116,7 @@ if page == "5-minute briefing":
         st.caption("Author estimate in WP-2026-01, equation 2: 2.45 trips/week × 4–6 hours/trip × 52 weeks. The arithmetic gives 509.6–764.4 hours, rounded in the report to 500–760.")
     with t3:
         st.markdown("### The burden is gendered — and can involve protection risks")
-        st.markdown("The report says collection is unpaid and done **almost entirely by women and girls**. It also cites protection risks when women and children travel far from home to collect firewood.")
+        st.markdown("👩‍🌾 The report says collection is unpaid and done **almost entirely by women and girls**. 🛡️ It also cites protection risks when women and children travel far from home to collect firewood.")
         st.warning("This is qualitative evidence, not a national prevalence rate.")
         st.markdown("- **UNFPA Somalia (Jan–Jul 2024):** risks were recorded in every village assessed in one Somali state.\n- **ACTED & WOCCA (2018):** a safety audit covered 35 sites in Baidoa.\n- **Oxfam America (2011):** a woman interviewed in Hilaweyn camp, Dollo Ado, described a collection journey lasting from morning to afternoon.")
         st.caption("The sources differ in date, location and population. They should not be combined into a single national statistic.")
@@ -126,13 +126,13 @@ if page == "5-minute briefing":
         a.metric("Potential time saved", "200–380 hrs/year", "Per household; estimate")
         b.metric("Electric pressure cooker", "0.52–0.82 kWh", "Per lunch")
         c.metric("Lunch share of fuel", "40–50%", "Author estimate")
-        st.markdown("The report’s logic is that lunch is the main Somali meal and coincides with peak solar output. Moving only lunch to an electric pressure cooker is presented as a practical first step.")
+        st.markdown("☀️ The report’s logic is that lunch is the main Somali meal and coincides with peak solar output. Moving only lunch to an electric pressure cooker is presented as a practical first step.")
         st.caption("Sources: MECS (2026), Somali eCookbook; Boerrigter, WP-2026-01. This is an estimate, not a measured before-and-after result.")
     with t5:
         st.markdown("### What can — and cannot — be concluded")
         st.success("The report makes a case for examining lunch-time electric cooking as a targeted way to reduce unpaid firewood-collection time.")
-        st.markdown("**It does not establish:**")
-        st.markdown("- A nationally representative estimate of firewood collection time across Somali villages.\n- Actual adoption, affordability or reliability of electric cooking.\n- Verified household-level savings after implementation.\n- A full investment case, tariff model or cost-benefit analysis.")
+        st.markdown("⚠️ **It does not establish:**")
+        st.markdown("- 🌍 A nationally representative estimate of firewood collection time across Somali villages.\n- 🔌 Actual adoption, affordability or reliability of electric cooking.\n- 📉 Verified household-level savings after implementation.\n- 💼 A full investment case, tariff model or cost-benefit analysis.")
         st.warning("The report explicitly describes the figures as order-of-magnitude only; most supporting data come from camps, not Somali villages.")
     with st.expander("Read the calculation and source details"):
         st.latex(r"2.45\ trips/week \times 4\text{–}6\ hours/trip \times 52\ weeks/year")
@@ -177,7 +177,7 @@ elif page == "Clean cooking transition":
     fig.update_layout(showlegend=False, height=350)
     st.plotly_chart(style_chart(fig), use_container_width=True)
     st.caption("Midpoints illustrate scale only; this is not a measured before-and-after evaluation.")
-    st.markdown("- The intervention is partial fuel substitution, not a claim that all cooking shifts to electricity.\n- The PDF does not provide electricity tariffs, appliance costs, affordability, grid reliability, or measured adoption rates.\n- Those variables are needed for a full cost-benefit or investment model.")
+    st.markdown("- 🎯 The intervention is partial fuel substitution, not a claim that all cooking shifts to electricity.\n- ⚠️ The PDF does not provide electricity tariffs, appliance costs, affordability, grid reliability, or measured adoption rates.\n- 📊 Those variables are needed for a full cost-benefit or investment model.")
 
 elif page == "Gender and protection":
     st.subheader("🛡️ Who carries the burden?")
@@ -242,7 +242,7 @@ elif page == "Sources and methodology":
         "Boerrigter, W. (2026). eCooking on Somali minigrids. Dalka Capital Working Paper WP-2026-01.",
     ]
     for ref in refs: st.markdown(f"- {ref}")
-    st.markdown("**Evidence limitations**\n\n- The report says the figures are order-of-magnitude estimates and much supporting evidence comes from camps rather than Somali villages.\n- Survey percentages are reported for rural and nomadic households only; this is not a full national breakdown.\n- The supplied PDF does not contain raw household records, district-level values, or the calculation workbook.\n- Scenario totals depend on user-entered household counts and participation assumptions.")
+    st.markdown("⚠️ **Evidence limitations**\n\n- 🧭 The report says the figures are order-of-magnitude estimates and much supporting evidence comes from camps rather than Somali villages.\n- 📊 Survey percentages are reported for rural and nomadic households only; this is not a full national breakdown.\n- 📂 The supplied PDF does not contain raw household records, district-level values, or the calculation workbook.\n- 🎛️ Scenario totals depend on user-entered household counts and participation assumptions.")
 
 st.divider()
 st.caption("Independent policy and research dashboard · Not an official publication or endorsement of the World Bank, IMF, or any other institution. Clean Cooking Intelligence – Somalia | Based on Wilfred Boerrigter’s *Clean Cooking · Somalia* report and its cited references. Figures are source-derived unless explicitly labelled as user-defined scenario assumptions.")
