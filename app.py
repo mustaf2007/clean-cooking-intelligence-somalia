@@ -65,7 +65,7 @@ hr {{ border-color: {THEME["border"]}; }}
 </style>
 <div class="hero"><div class="eyebrow">Somalia · Clean cooking · Policy intelligence</div><h1>Clean Cooking Intelligence</h1><p>Evidence, household time burdens and the potential role of electric cooking — presented for research, policy dialogue and investment discussion.</p></div>""", unsafe_allow_html=True)
 st.caption("Evidence synthesis based on Wilfred Boerrigter, *Clean Cooking · Somalia* | Independent research presentation")
-st.info("This dashboard restructures the figures and evidence in Wilfred Boerrigter’s *Clean Cooking · Somalia* report. It is not an independent survey or impact evaluation. The report cautions that these are order-of-magnitude estimates and that much supporting evidence comes from camps rather than Somali villages.")
+st.caption("Evidence note: this is a synthesis of the cited report, not a new survey. The figures are order-of-magnitude estimates; much supporting evidence comes from camps rather than Somali villages.")
 
 
 
@@ -198,7 +198,7 @@ elif page == "Scenario explorer":
     st.caption("Aggregate result = selected hours saved × illustrative household count × assumed participation. Household count and participation are user-defined scenario assumptions, not source data.")
     st.download_button("Download scenario as CSV", scenario.to_csv(index=False).encode("utf-8"), "clean_cooking_scenario.csv", "text/csv")
 
-else:
+elif page == "Sources and methodology":
     st.subheader("Sources and methodology")
     st.markdown("**Annual collection-time estimate**")
     st.latex(r"2.45\ trips/week \times 4\text{–}6\ hours/trip \times 52\ weeks/year")
