@@ -17,12 +17,13 @@ EVIDENCE = {
 }
 
 THEMES = {
-    "Institutional | Policy briefing": {"bg":"#F4F7FA","surface":"#FFFFFF","text":"#172B45","muted":"#60738A","primary":"#173B63","secondary":"#168A8A","accent":"#D69B42","border":"#DCE5ED","plot":"plotly_white","grid":"#E7EDF2","sidebar":"#102B49"},
-    "Research | Evidence first": {"bg":"#F7F8FA","surface":"#FFFFFF","text":"#202B38","muted":"#687786","primary":"#245B8F","secondary":"#238A83","accent":"#C58A3A","border":"#E1E6EB","plot":"plotly_white","grid":"#E9EDF1","sidebar":"#183A5A"},
-    "Energy transition | Sustainability": {"bg":"#F2F7F4","surface":"#FFFFFF","text":"#18352F","muted":"#60766E","primary":"#155B50","secondary":"#299B83","accent":"#D39A43","border":"#D8E7DF","plot":"plotly_white","grid":"#E3EEE8","sidebar":"#123F39"},
-    "Midnight | Presentation": {"bg":"#101923","surface":"#172432","text":"#EAF0F5","muted":"#A6B5C3","primary":"#78A9D8","secondary":"#50C4B2","accent":"#E5B45D","border":"#2C3D4D","plot":"plotly_dark","grid":"#2A3B4B","sidebar":"#0B141D"},
+    "Light": {"bg":"#F4F7FA","surface":"#FFFFFF","text":"#172B45","muted":"#60738A","primary":"#173B63","secondary":"#168A8A","accent":"#D69B42","border":"#DCE5ED","plot":"plotly_white","grid":"#E7EDF2","sidebar":"#102B49"},
+    "Blue": {"bg":"#F7F8FA","surface":"#FFFFFF","text":"#202B38","muted":"#687786","primary":"#245B8F","secondary":"#238A83","accent":"#C58A3A","border":"#E1E6EB","plot":"plotly_white","grid":"#E9EDF1","sidebar":"#183A5A"},
+    "Green": {"bg":"#F2F7F4","surface":"#FFFFFF","text":"#18352F","muted":"#60766E","primary":"#155B50","secondary":"#299B83","accent":"#D39A43","border":"#D8E7DF","plot":"plotly_white","grid":"#E3EEE8","sidebar":"#123F39"},
+    "Dark": {"bg":"#101923","surface":"#172432","text":"#EAF0F5","muted":"#A6B5C3","primary":"#78A9D8","secondary":"#50C4B2","accent":"#E5B45D","border":"#2C3D4D","plot":"plotly_dark","grid":"#2A3B4B","sidebar":"#0B141D"},
+    "Sand": {"bg":"#F8F4EC","surface":"#FFFCF6","text":"#382F25","muted":"#786B5B","primary":"#76543A","secondary":"#66836B","accent":"#C18A4A","border":"#E9DFD0","plot":"plotly_white","grid":"#EEE5D8","sidebar":"#493A2C"},
 }
-THEME_NAME = "Institutional | Policy briefing"
+THEME_NAME = "Light"
 THEME = THEMES[THEME_NAME]
 
 def style_chart(fig):
@@ -35,7 +36,7 @@ def style_chart(fig):
 with st.sidebar:
     st.markdown("### CLEAN COOKING INTELLIGENCE")
     st.caption("SOMALIA · POLICY & EVIDENCE")
-    THEME_NAME = st.selectbox("Appearance", list(THEMES.keys()), index=0)
+    THEME_NAME = st.selectbox("Appearance", ["Light", "Dark", "Green", "Blue", "Sand"], index=0, help="Choose a visual palette for the dashboard. This changes the page, sidebar, metric cards and charts.")
     THEME = THEMES[THEME_NAME]
     st.divider()
     st.header("Explore the evidence")
